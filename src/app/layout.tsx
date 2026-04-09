@@ -18,7 +18,7 @@ export default function RootLayout({
         <meta charSet="utf-8" />
         <meta name="theme-color" content="#000000" />
       </head>
-      <body className="bg-white text-black font-sans">
+      <body className="bg-ivory text-black font-sans">
         {children}
       </body>
     </html>

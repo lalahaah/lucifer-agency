@@ -11,6 +11,7 @@ const config: Config = {
       colors: {
         black: "#000000",
         white: "#FFFFFF",
+        ivory: "#FFFAF0",
         gray: {
           50: "#F9F9F9",
           100: "#F5F5F5",
