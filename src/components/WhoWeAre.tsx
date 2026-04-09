@@ -14,7 +14,7 @@ export default function WhoWeAre() {
             expertise in branding, digital design, video production, and content creation.
           </p>
           <p>
-            Since our founding, we've partnered with industry-leading companies to craft digital
+            Since our founding, we&apos;ve partnered with industry-leading companies to craft digital
             experiences that captivate, engage, and drive results. We believe in the power of
             creativity combined with strategy to solve business challenges.
           </p>

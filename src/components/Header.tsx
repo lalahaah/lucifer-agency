@@ -39,7 +39,7 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-6">
           <button className="text-sm">🛒 (0)</button>
           <button className="bg-black text-white px-5 py-3 text-xs font-bold hover:opacity-80 transition">
-            LET'S TALK
+            LET&apos;S TALK
           </button>
         </div>
 
@@ -62,7 +62,7 @@ export default function Header() {
           <a href="#shop" className="text-sm">SHOP</a>
           <a href="#pages" className="text-sm">PAGES</a>
           <button className="bg-black text-white w-full py-3 text-xs font-bold mt-4">
-            LET'S TALK
+            LET&apos;S TALK
           </button>
         </div>
       )}
