@@ -6,18 +6,22 @@ export default function Expertise() {
   return (
     <section className="py-16 px-6 md:px-12 bg-ivory">
       <div className="max-w-7xl mx-auto">
-        <div className="flex gap-12 md:gap-16">
-          {/* Left side - Label and divider */}
-          <div className="flex items-start gap-6 md:gap-8 flex-shrink-0">
-            <div className="h-80 border-r border-gray-300"></div>
-            <p className="text-xs font-medium text-gray-400 uppercase tracking-widest pt-4 whitespace-nowrap writing-vertical">
-              WHAT WE DO
-            </p>
+        <div className="flex gap-8 md:gap-12">
+          {/* Left side - 1/3: Label and divider */}
+          <div className="w-1/3 flex items-start gap-4 md:gap-6 flex-shrink-0">
+            <div className="h-96 border-r border-gray-300"></div>
+            <div className="pt-2">
+              <p className="text-xs font-medium text-gray-400 uppercase tracking-widest leading-relaxed">
+                What<br />
+                We<br />
+                Do
+              </p>
+            </div>
           </div>
 
-          {/* Right side - Cards grid */}
-          <div className="flex-1">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-8">
+          {/* Right side - 2/3: Cards grid */}
+          <div className="w-2/3">
+            <div className="grid grid-cols-2 gap-x-12 gap-y-12 md:gap-x-16 md:gap-y-12">
               {EXPERTISE_CARDS.map((card) => (
                 <div
                   key={card.id}
