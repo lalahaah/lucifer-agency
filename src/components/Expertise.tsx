@@ -2,9 +2,47 @@
 
 import { EXPERTISE_CARDS } from "@/lib/constants";
 
+// Icon components for each service
+const BrandingIcon = () => (
+  <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="6" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);
+
+const DesignIcon = () => (
+  <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <path d="M3 21h18v-2H3v2z" />
+    <path d="M6 6h12v9H6z" />
+    <path d="M9 3h6" />
+  </svg>
+);
+
+const VideoIcon = () => (
+  <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <rect x="2" y="2" width="20" height="20" rx="2" />
+    <path d="M9 16V8l7 4-7 4z" />
+  </svg>
+);
+
+const ContentIcon = () => (
+  <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z" />
+    <path d="M10 16l4-4-4-4" />
+  </svg>
+);
+
+const iconMap = {
+  branding: <BrandingIcon />,
+  design: <DesignIcon />,
+  video: <VideoIcon />,
+  content: <ContentIcon />,
+};
+
 export default function Expertise() {
   return (
-    <section className="py-16 px-6 md:px-12 bg-ivory">
+    <section className="py-16 px-6 md:px-12 bg-ivory border-b border-gray-300">
       <div className="max-w-7xl mx-auto">
         <div className="flex gap-8 md:gap-12">
           {/* Left side - 1/3: Label and divider */}
@@ -28,8 +66,8 @@ export default function Expertise() {
                   className="flex flex-col gap-4"
                 >
                   {/* Icon */}
-                  <div className="w-10 h-10 border-2 border-gray-600 rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-sm text-gray-600">◎</span>
+                  <div className="w-10 h-10 text-gray-700 flex items-center justify-center flex-shrink-0">
+                    {iconMap[card.icon as keyof typeof iconMap] || <span>◎</span>}
                   </div>
 
                   {/* Content */}
