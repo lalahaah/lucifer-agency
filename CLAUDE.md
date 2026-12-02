@@ -1,0 +1,81 @@
+# CLAUDE.md — lucifer-agency
+
+이 파일은 새 세션이 맥락 없이 시작해도 바로 이어서 작업할 수 있도록 남긴 핸드오버 문서입니다. 응답은 **한국어**로 합니다.
+
+## 이 프로젝트는 무엇인가
+
+- 온라인 광고대행사 **LUCIFER(루시퍼)**의 랜딩 페이지입니다. Next.js 14 App Router + TypeScript + Tailwind CSS 3.4.
+- **디자인(형태)은 이 저장소의 템플릿을 유지합니다.** 아이보리 배경, 흑백 미니멀, 1/3 라벨 + 2/3 콘텐츠 레이아웃, 섹션 구분선.
+- **콘텐츠의 출처는 `lalahaah/lucifer`** (공개 저장소, 단일 `src/app/page.tsx`)입니다. 거기서 *텍스트·이미지·연락처만* 가져오고, 디자인은 가져오지 않습니다.
+
+### ⚠️ 가장 중요한 주의사항
+
+`lalahaah/lucifer`를 이 저장소에 통째로 복사/덮어쓰지 마세요. 한 번 그렇게 해서 템플릿이 사라졌고 revert로 복구했습니다(`f33a077` → `2821af2`). 원본은 다크 테마, 빨간 포인트(`#d9083c`), framer-motion, shadcn/ui, Tailwind v4를 쓰는 완전히 다른 구조입니다. 콘텐츠만 분석해서 템플릿의 알맞은 자리에 넣는 것이 원칙입니다.
+
+## 구조
+
+```
+src/
+  app/layout.tsx        # lang="ko", SEO 메타데이터, 아이콘, viewport
+  app/page.tsx          # 섹션 조립 (Header → Hero → WhoWeAre → Clients → Expertise → RecentWork → CTA → Footer)
+  app/globals.css       # 폰트 import(Inter, Pretendard), scroll-left 키프레임, word-break: keep-all
+  lib/constants.ts      # ★ 모든 콘텐츠 데이터가 여기 있음
+  components/           # 섹션 컴포넌트 8개
+public/
+  images/hero.jpg, images/portfolio/*, images/clients/*.svg
+  LUCIFER_Credential_2023.pdf, golfzonMedia_introduction_2022.pdf
+  favicon*, apple-touch-icon.png, site.webmanifest, google00a3….html (Search Console 인증)
+```
+
+### 콘텐츠를 바꾸려면 `src/lib/constants.ts`
+
+| 상수 | 쓰이는 곳 |
+|---|---|
+| `SITE` | 회사명, 이메일, 전화, 주소, 인스타그램, PDF 경로 (Header·CTA·Footer) |
+| `NAV_LINKS` | Header 메뉴 (`#about`, `#services`, `#work`, `#contact` 앵커) |
+| `STATS` | Who We Are 수치 3개 |
+| `PROCESS_STEPS` | Who We Are 하단 "How We Work" (Define/Design/Build/Launch) |
+| `CLIENT_LOGOS` | Clients 마키 (SVG 로고) |
+| `EXPERTISE_CARDS` | What We Do 4개 카드 (`icon` 키는 `Expertise.tsx`의 `iconMap`과 연결) |
+| `WORKS` | `featured: true`는 큰 레이아웃 2개, 나머지는 "More Projects" 그리드 |
+
+섹션 앵커 id: `#about`(WhoWeAre), `#services`(Expertise), `#work`(RecentWork), `#contact`(CTA).
+
+## 실행 / 검증
+
+```bash
+npm ci
+npm run dev        # 개발 서버
+npm run build      # 프로덕션 빌드 (이 변경 후 항상 통과 확인)
+npx next lint
+npx tsc --noEmit   # .next 캐시가 오래됐으면 rm -rf .next 후 실행
+```
+
+`tsconfig.tsbuildinfo`는 저장소에 추적되는 빌드 캐시입니다. 빌드하면 바뀌므로 **커밋하지 말고** `git restore tsconfig.tsbuildinfo` 하세요.
+
+## 알려진 제약 / 구현 메모
+
+- **클라이언트 로고 SVG는 전부 흰색(`fill:#FFFFFF`)** — 원본이 다크 테마용입니다. 아이보리/흰 박스에서는 안 보이므로 `Clients.tsx`에서 `brightness-0 opacity-50`(hover 시 `opacity-100`)로 검정 처리합니다. SVG 파일 자체는 수정하지 않습니다. 새 로고를 추가할 때도 같은 처리가 적용됩니다.
+- 마키는 `-50%` 이동 루프라서 목록이 **동일한 두 반쪽**이어야 이음새가 없습니다(`Clients.tsx`의 `HALF`). 화면 밖 로고도 보이도록 `loading="eager"`를 씁니다.
+- **모바일**: Expertise와 Featured Work는 `md` 미만에서 세로로 쌓입니다(`flex-col md:flex-row`, `w-full md:w-*`). 원래 가로 1/3+2/3 그대로 두면 390px에서 가로 스크롤이 생깁니다. 데스크톱 레이아웃은 건드리지 않습니다.
+- 한글 줄바꿈은 `globals.css`의 `word-break: keep-all`로 어절 단위입니다.
+- `tailwind.config.ts`의 `fontSize`가 기본값을 덮어씁니다(`xs`=0.875rem 등). 일반 Tailwind 크기와 다르니 주의하세요.
+- 이미지는 `next/image`를 쓰고, 포트폴리오 이미지는 웹용으로 리사이즈(최대 폭 1200px)한 JPG입니다. 원본 대용량(수 MB) 파일을 그대로 넣지 마세요.
+- 샌드박스(클라우드 세션)에서는 Google Fonts / jsDelivr(Pretendard) CDN이 막혀 **폰트 렌더링을 검증할 수 없습니다.** 폰트 관련 이슈는 로컬이나 프리뷰 배포에서 확인하세요.
+- 화면 검증은 `next build && next start` 후 Playwright로 합니다. 재빌드 전에 `pkill -f next-server`로 기존 서버를 완전히 끄세요(안 끄면 CSS 해시가 어긋나 스타일이 사라져 보입니다). 풀페이지 캡처 전에는 끝까지 스크롤해서 lazy 이미지를 불러오세요.
+
+## 미확정 / 확인 필요
+
+- **인스타그램 URL**: 원본에는 `@lucifer.comm` 핸들만 있고 링크는 `#`이었습니다. `https://www.instagram.com/lucifer.comm`은 추정값입니다.
+- 템플릿의 "Year Founded 2020"은 원본에 근거가 없어 **제외**했습니다. 설립 연도를 알게 되면 `STATS`에 추가하세요.
+- 원본의 빨간 포인트 컬러와 스크롤 애니메이션(framer-motion)은 **의도적으로 가져오지 않았습니다.** 도입 여부는 사용자와 먼저 합의하세요.
+- 연락처(이메일·전화·주소)는 원본 값 그대로입니다.
+- 포트폴리오 링크 중 일부는 대표 사이트 홈(골프존, 크레버스)이거나 PDF입니다. 개별 프로젝트 URL이 생기면 `WORKS[].href`를 교체하세요.
+
+## 작업 규칙
+
+- `main`에는 **사용자가 명시적으로 요청할 때만** 푸시합니다. 평소 작업은 기능 브랜치에서 합니다.
+- 강제 푸시(`--force`)와 히스토리 재작성 금지. 되돌릴 때는 `git revert`를 씁니다.
+- 사용자가 요청하지 않으면 PR을 만들지 않습니다.
+- 사용자(Laha park, 라운드미디어/루시퍼 대표)는 **실행 중심의 직관적이고 날카로운 톤**을 선호합니다. 수익화/MVP 우선, 불필요하게 무거운 기술 스택은 피합니다.
+- 요청이 모호하면 구현 전에 한 줄로 확인하세요. 이번 프로젝트에서 "가져와서 덮어써 달라"가 "콘텐츠만 배치해 달라"였던 것처럼, 범위를 잘못 이해하면 되돌리는 비용이 큽니다.
