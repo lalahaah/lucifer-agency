@@ -20,9 +20,9 @@ src/
   app/page.tsx          # 섹션 조립 (Header → Hero → WhoWeAre → Clients → Expertise → RecentWork → CTA → Footer)
   app/globals.css       # 폰트 import(Inter, Pretendard), scroll-left 키프레임, word-break: keep-all
   lib/constants.ts      # ★ 모든 콘텐츠 데이터가 여기 있음
-  components/           # 섹션 컴포넌트 8개
+  components/           # 섹션 컴포넌트 8개 + HeroMotion.tsx (히어로 모션 SVG)
 public/
-  images/hero.jpg, images/portfolio/*, images/clients/*.svg
+  images/hero.jpg (현재 미사용 — 히어로가 모션으로 대체됨), images/portfolio/*, images/clients/*.svg
   LUCIFER_Credential_2023.pdf, golfzonMedia_introduction_2022.pdf
   favicon*, apple-touch-icon.png, site.webmanifest, google00a3….html (Search Console 인증)
 ```
@@ -40,6 +40,15 @@ public/
 | `WORKS` | `featured: true`는 큰 레이아웃 2개, 나머지는 "More Projects" 그리드 |
 
 섹션 앵커 id: `#about`(WhoWeAre), `#services`(Expertise), `#work`(RecentWork), `#contact`(CTA).
+
+### 히어로 모션 그래픽 (`HeroMotion.tsx` + `globals.css`의 `.hm-*`)
+
+- 컨셉 **"빈 캔버스 → 론칭"**: `PROCESS_STEPS`의 Define → Design → Build → Launch를 12초 루프 SVG로 시각화. 순수 SVG + CSS 키프레임이라 JS/의존성 0, 서버 컴포넌트입니다(`Hero.tsx`의 `"use client"`도 제거).
+- 타임라인(%): Define 0–25 · Design 25–50 · Build 50–75 · Launch 75–96 · 96–100 페이드아웃. 요소별 키프레임 이름은 `hm-*`이며 구간을 바꾸려면 해당 `@keyframes` 퍼센트를 같이 수정하세요.
+- **베이스 스타일 = 완성된 최종 프레임**입니다. 키프레임이 숨김 상태에서 시작해 채워 넣는 구조라서, `prefers-reduced-motion`에서는 `animation: none`으로 최종 프레임만 정지 상태로 보입니다. 새 요소를 추가할 때도 이 원칙을 지키세요.
+- 선 그리기는 `pathLength={1}` + `stroke-dasharray: 1 2`(갭 > 경로 길이)로 처리합니다. `1 1`이나 `1`로 바꾸면 숨김 상태에서 점/조각이 남습니다.
+- 확산 링은 `vector-effect: non-scaling-stroke`가 없으면 확대되며 선이 굵어집니다.
+- 검증 팁: `document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms })`로 특정 시점을 고정해 Playwright로 캡처하세요.
 
 ## 실행 / 검증
 

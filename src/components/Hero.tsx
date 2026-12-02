@@ -1,6 +1,4 @@
-"use client";
-
-import Image from "next/image";
+import HeroMotion from "./HeroMotion";
 
 export default function Hero() {
   return (
@@ -15,15 +13,8 @@ export default function Hero() {
             루시퍼는 아이디어와 스토리를 바탕으로 브랜드의 온/오프라인 마케팅 커뮤니케이션을 설계합니다.
           </p>
         </div>
-        <div className="relative h-96 md:h-[500px]">
-          <Image
-            src="/images/hero.jpg"
-            alt="Turn ideas into reality"
-            fill
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover rounded-2xl"
-            priority
-          />
+        <div className="relative h-96 md:h-[500px] rounded-2xl bg-white border border-gray-200 overflow-hidden">
+          <HeroMotion />
         </div>
       </div>
     </section>
