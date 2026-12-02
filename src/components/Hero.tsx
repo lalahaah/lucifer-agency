@@ -9,17 +9,18 @@ export default function Hero() {
         <div>
           <div className="w-12 h-12 mb-12 border-4 border-black opacity-20" />
           <h1 className="text-5xl md:text-7xl font-semibold mb-6 leading-tight">
-            We are a digital agency from Lisbon.
+            We create stories that move brands.
           </h1>
           <p className="text-lg text-gray-600 leading-relaxed max-w-sm">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+            루시퍼는 아이디어와 스토리를 바탕으로 브랜드의 온/오프라인 마케팅 커뮤니케이션을 설계합니다.
           </p>
         </div>
         <div className="relative h-96 md:h-[500px]">
           <Image
             src="/images/hero.jpg"
-            alt="Team collaboration"
+            alt="Turn ideas into reality"
             fill
+            sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover rounded-2xl"
             priority
           />

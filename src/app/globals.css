@@ -25,6 +25,7 @@ body {
   background-color: #FFFAF0;  /* ivory */
   color: #000000;
   line-height: 1.5;
+  word-break: keep-all; /* Korean: wrap at word boundaries */
 }
 
 /* Keyframe animation for client logos scroll */
