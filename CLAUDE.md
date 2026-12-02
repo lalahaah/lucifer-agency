@@ -43,11 +43,12 @@ public/
 
 ### 히어로 모션 그래픽 (`HeroMotion.tsx` + `globals.css`의 `.hm-*`)
 
-- 컨셉 **"빈 캔버스 → 론칭"**: `PROCESS_STEPS`의 Define → Design → Build → Launch를 12초 루프 SVG로 시각화. 순수 SVG + CSS 키프레임이라 JS/의존성 0, 서버 컴포넌트입니다(`Hero.tsx`의 `"use client"`도 제거).
-- 타임라인(%): Define 0–25 · Design 25–50 · Build 50–75 · Launch 75–96 · 96–100 페이드아웃. 요소별 키프레임 이름은 `hm-*`이며 구간을 바꾸려면 해당 `@keyframes` 퍼센트를 같이 수정하세요.
+- 컨셉 **"빈 캔버스 → 론칭"**: `PROCESS_STEPS`의 Define → Design → Build → Launch를 **10초 루프** SVG로 시각화. 순수 SVG + CSS 키프레임이라 JS/의존성 0, 서버 컴포넌트입니다(`Hero.tsx`의 `"use client"`도 제거). 패널은 사이트 아이보리(`bg-ivory border-black/10`)입니다.
+- 구성: 프레임 안 **3×3 모듈 그리드**(셀 중심 100/200/300). 바깥 8칸에 작은 도형 1개씩(원·반원·마름모·삼각형·링·막대·알약·사각형), 중앙 칸은 론칭 원점입니다. 채움색은 `#000` + `fillOpacity`라 배경색 위에서 자연스럽게 틴트됩니다.
+- 타임라인(%): Define 0–20 · Design 20–42 · Build 42–70 · Launch 70–96 · 96–100 페이드아웃. Launch는 가운데 점이 점화(scale)되고 링 3개가 프레임 밖까지 퍼집니다(화살표는 사용자 요청으로 제거). 요소별 `@keyframes hm-*`의 퍼센트를 수정하면 구간이 바뀝니다. 키프레임 블록은 타임라인 표에서 생성한 것이라 손으로 고칠 땐 퍼센트 오타에 주의하세요.
 - **베이스 스타일 = 완성된 최종 프레임**입니다. 키프레임이 숨김 상태에서 시작해 채워 넣는 구조라서, `prefers-reduced-motion`에서는 `animation: none`으로 최종 프레임만 정지 상태로 보입니다. 새 요소를 추가할 때도 이 원칙을 지키세요.
 - 선 그리기는 `pathLength={1}` + `stroke-dasharray: 1 2`(갭 > 경로 길이)로 처리합니다. `1 1`이나 `1`로 바꾸면 숨김 상태에서 점/조각이 남습니다.
-- 확산 링은 `vector-effect: non-scaling-stroke`가 없으면 확대되며 선이 굵어집니다.
+- 확산 링은 `vector-effect: non-scaling-stroke`가 없으면 확대되며 선이 굵어집니다. 링은 기본 이징보다 완만한 `.hm .hm-ring` 이징을 씁니다(기본이면 너무 빨리 패널 끝에 닿음).
 - 검증 팁: `document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms })`로 특정 시점을 고정해 Playwright로 캡처하세요.
 
 ## 실행 / 검증

@@ -47,47 +47,51 @@ body {
 }
 
 /* ------------------------------------------------------------------
-   Hero motion graphic (HeroMotion.tsx) — 12s loop, 4 steps:
-   01 Define 0–25% · 02 Design 25–50% · 03 Build 50–75% · 04 Launch 75–96%
+   Hero motion graphic (HeroMotion.tsx) — 10s loop, 4 steps:
+   01 Define 0–20% · 02 Design 20–42% · 03 Build 42–70% · 04 Launch 70–96% · fade 96–100%
    Base styles = finished composition (what reduced-motion users see).
    Keyframes start from the hidden state; fill-mode both keeps ends stable.
+   (Generated from a timeline table — edit percentages per @keyframes below.)
    ------------------------------------------------------------------ */
 .hm [class*="hm-"] {
-  animation-duration: 12s;
+  animation-duration: 10s;
   animation-iteration-count: infinite;
   animation-fill-mode: both;
   animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 
 .hm-frame,
-.hm-guide,
-.hm-arrow {
+.hm-guide {
   stroke-dasharray: 1 2; /* gap > path length: hidden state never leaves stray dashes/dots */
   stroke-dashoffset: 0;
 }
 
-.hm-guide { opacity: 0.45; }
+.hm-guide { opacity: 0.5; }
 .hm-pop,
 .hm-ring { transform-box: fill-box; transform-origin: center; }
-.hm-ring { opacity: 0; vector-effect: non-scaling-stroke; } /* keep 1.5px while scaling 6x */
+.hm-ring { opacity: 0; vector-effect: non-scaling-stroke; } /* keep 1.5px while scaling ~26x */
+.hm .hm-ring { animation-timing-function: cubic-bezier(0.3, 0.55, 0.45, 1); } /* gentler than the default so the spread is readable */
 .hm-label { opacity: 0; }
 .hm-label-4 { opacity: 1; }
 
 .hm-all { animation-name: hm-all; }
 .hm-frame { animation-name: hm-frame; }
-.hm-guide { animation-name: hm-guide; }
-.hm-guide-2 { animation-name: hm-guide-2; }
-.hm-guide-3 { animation-name: hm-guide-3; }
 .hm-dot { animation-name: hm-dot; }
-.hm-pop-a { animation-name: hm-pop-a; }
-.hm-pop-b { animation-name: hm-pop-b; }
-.hm-pop-c { animation-name: hm-pop-c; }
-.hm-pop-d { animation-name: hm-pop-d; }
-.hm-pop-e { animation-name: hm-pop-e; }
+.hm-g1 { animation-name: hm-g1; }
+.hm-g2 { animation-name: hm-g2; }
+.hm-g3 { animation-name: hm-g3; }
+.hm-g4 { animation-name: hm-g4; }
+.hm-p0 { animation-name: hm-p0; }
+.hm-p1 { animation-name: hm-p1; }
+.hm-p2 { animation-name: hm-p2; }
+.hm-p3 { animation-name: hm-p3; }
+.hm-p4 { animation-name: hm-p4; }
+.hm-p5 { animation-name: hm-p5; }
+.hm-p6 { animation-name: hm-p6; }
+.hm-p7 { animation-name: hm-p7; }
 .hm-ring-1 { animation-name: hm-ring-1; }
 .hm-ring-2 { animation-name: hm-ring-2; }
 .hm-ring-3 { animation-name: hm-ring-3; }
-.hm-arrow { animation-name: hm-arrow; }
 .hm-label-1 { animation-name: hm-label-1; }
 .hm-label-2 { animation-name: hm-label-2; }
 .hm-label-3 { animation-name: hm-label-3; }
@@ -100,111 +104,133 @@ body {
 @keyframes hm-all {
   0% { opacity: 0; }
   2% { opacity: 1; }
-  94% { opacity: 1; }
+  95% { opacity: 1; }
   100% { opacity: 0; }
 }
 @keyframes hm-frame {
   0% { stroke-dashoffset: 1.02; }
-  10% { stroke-dashoffset: 0; }
+  8% { stroke-dashoffset: 0; }
   100% { stroke-dashoffset: 0; }
 }
-@keyframes hm-guide {
-  0%, 25% { stroke-dashoffset: 1.02; opacity: 1; }
-  38% { stroke-dashoffset: 0; opacity: 1; }
-  55%, 100% { stroke-dashoffset: 0; opacity: 0.45; }
-}
-@keyframes hm-guide-2 {
-  0%, 28% { stroke-dashoffset: 1.02; opacity: 1; }
-  42% { stroke-dashoffset: 0; opacity: 1; }
-  58%, 100% { stroke-dashoffset: 0; opacity: 0.45; }
-}
-@keyframes hm-guide-3 {
-  0%, 32% { stroke-dashoffset: 1.02; opacity: 1; }
-  46% { stroke-dashoffset: 0; opacity: 1; }
-  60%, 100% { stroke-dashoffset: 0; opacity: 0.45; }
-}
 @keyframes hm-dot {
-  0%, 8% { opacity: 0; transform: scale(0); }
-  14%, 100% { opacity: 1; transform: scale(1); }
+  0%, 6% { opacity: 0; transform: scale(0); }
+  12% { opacity: 1; transform: scale(1); }
+  70% { transform: scale(1); }
+  73% { transform: scale(2.8); }
+  82%, 100% { opacity: 1; transform: scale(1); }
 }
-@keyframes hm-pop-a {
-  0%, 50% { opacity: 0; transform: scale(0.4); }
-  56% { opacity: 1; transform: scale(1.06); }
+@keyframes hm-g1 {
+  0%, 20% { stroke-dashoffset: 1.02; opacity: 1; }
+  30% { stroke-dashoffset: 0; opacity: 1; }
+  44%, 100% { stroke-dashoffset: 0; opacity: 0.5; }
+}
+@keyframes hm-g2 {
+  0%, 23% { stroke-dashoffset: 1.02; opacity: 1; }
+  33% { stroke-dashoffset: 0; opacity: 1; }
+  47%, 100% { stroke-dashoffset: 0; opacity: 0.5; }
+}
+@keyframes hm-g3 {
+  0%, 26% { stroke-dashoffset: 1.02; opacity: 1; }
+  36% { stroke-dashoffset: 0; opacity: 1; }
+  50%, 100% { stroke-dashoffset: 0; opacity: 0.5; }
+}
+@keyframes hm-g4 {
+  0%, 29% { stroke-dashoffset: 1.02; opacity: 1; }
+  39% { stroke-dashoffset: 0; opacity: 1; }
+  53%, 100% { stroke-dashoffset: 0; opacity: 0.5; }
+}
+@keyframes hm-p0 {
+  0%, 42% { opacity: 0; transform: scale(0.3); }
+  45.6% { opacity: 1; transform: scale(1.08); }
+  48%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes hm-p1 {
+  0%, 45% { opacity: 0; transform: scale(0.3); }
+  48.6% { opacity: 1; transform: scale(1.08); }
+  51%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes hm-p2 {
+  0%, 48% { opacity: 0; transform: scale(0.3); }
+  51.6% { opacity: 1; transform: scale(1.08); }
+  54%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes hm-p3 {
+  0%, 51% { opacity: 0; transform: scale(0.3); }
+  54.6% { opacity: 1; transform: scale(1.08); }
+  57%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes hm-p4 {
+  0%, 54% { opacity: 0; transform: scale(0.3); }
+  57.6% { opacity: 1; transform: scale(1.08); }
   60%, 100% { opacity: 1; transform: scale(1); }
 }
-@keyframes hm-pop-b {
-  0%, 55% { opacity: 0; transform: scale(0.4); }
-  61% { opacity: 1; transform: scale(1.06); }
-  65%, 100% { opacity: 1; transform: scale(1); }
+@keyframes hm-p5 {
+  0%, 57% { opacity: 0; transform: scale(0.3); }
+  60.6% { opacity: 1; transform: scale(1.08); }
+  63%, 100% { opacity: 1; transform: scale(1); }
 }
-@keyframes hm-pop-c {
-  0%, 60% { opacity: 0; transform: scale(0.4); }
-  66% { opacity: 1; transform: scale(1.06); }
-  70%, 100% { opacity: 1; transform: scale(1); }
+@keyframes hm-p6 {
+  0%, 60% { opacity: 0; transform: scale(0.3); }
+  63.6% { opacity: 1; transform: scale(1.08); }
+  66%, 100% { opacity: 1; transform: scale(1); }
 }
-@keyframes hm-pop-d {
-  0%, 64% { opacity: 0; transform: scale(0.4); }
-  70% { opacity: 1; transform: scale(1.06); }
-  73%, 100% { opacity: 1; transform: scale(1); }
-}
-@keyframes hm-pop-e {
-  0%, 68% { opacity: 0; transform: scale(0.4); }
-  73% { opacity: 1; transform: scale(1.1); }
-  75%, 100% { opacity: 1; transform: scale(1); }
+@keyframes hm-p7 {
+  0%, 63% { opacity: 0; transform: scale(0.3); }
+  66.6% { opacity: 1; transform: scale(1.08); }
+  69%, 100% { opacity: 1; transform: scale(1); }
 }
 @keyframes hm-ring-1 {
-  0%, 75% { opacity: 0; transform: scale(1); }
-  76% { opacity: 0.5; transform: scale(1); }
-  88%, 100% { opacity: 0; transform: scale(6); }
+  0%, 72% { opacity: 0; transform: scale(1); }
+  72.5% { opacity: 0.6; transform: scale(1); }
+  77% { opacity: 0.35; }
+  86%, 100% { opacity: 0; transform: scale(26); }
 }
 @keyframes hm-ring-2 {
-  0%, 79% { opacity: 0; transform: scale(1); }
-  80% { opacity: 0.5; transform: scale(1); }
-  92%, 100% { opacity: 0; transform: scale(6); }
+  0%, 77% { opacity: 0; transform: scale(1); }
+  77.5% { opacity: 0.6; transform: scale(1); }
+  82% { opacity: 0.35; }
+  91%, 100% { opacity: 0; transform: scale(26); }
 }
 @keyframes hm-ring-3 {
-  0%, 83% { opacity: 0; transform: scale(1); }
-  84% { opacity: 0.5; transform: scale(1); }
-  96%, 100% { opacity: 0; transform: scale(6); }
-}
-@keyframes hm-arrow {
-  0%, 76% { stroke-dashoffset: 1.02; }
-  88%, 100% { stroke-dashoffset: 0; }
+  0%, 82% { opacity: 0; transform: scale(1); }
+  82.5% { opacity: 0.6; transform: scale(1); }
+  87% { opacity: 0.35; }
+  96%, 100% { opacity: 0; transform: scale(26); }
 }
 @keyframes hm-label-1 {
   0% { opacity: 0; transform: translateY(4px); }
-  3%, 22% { opacity: 1; transform: translateY(0); }
-  25%, 100% { opacity: 0; transform: translateY(0); }
+  3%, 18% { opacity: 1; transform: translateY(0); }
+  20%, 100% { opacity: 0; transform: translateY(0); }
 }
 @keyframes hm-label-2 {
-  0%, 25% { opacity: 0; transform: translateY(4px); }
-  28%, 47% { opacity: 1; transform: translateY(0); }
-  50%, 100% { opacity: 0; transform: translateY(0); }
+  0%, 20% { opacity: 0; transform: translateY(4px); }
+  23%, 40% { opacity: 1; transform: translateY(0); }
+  42%, 100% { opacity: 0; transform: translateY(0); }
 }
 @keyframes hm-label-3 {
-  0%, 50% { opacity: 0; transform: translateY(4px); }
-  53%, 72% { opacity: 1; transform: translateY(0); }
-  75%, 100% { opacity: 0; transform: translateY(0); }
+  0%, 42% { opacity: 0; transform: translateY(4px); }
+  45%, 68% { opacity: 1; transform: translateY(0); }
+  70%, 100% { opacity: 0; transform: translateY(0); }
 }
 @keyframes hm-label-4 {
-  0%, 75% { opacity: 0; transform: translateY(4px); }
-  78%, 100% { opacity: 1; transform: translateY(0); }
+  0%, 70% { opacity: 0; transform: translateY(4px); }
+  73%, 100% { opacity: 1; transform: translateY(0); }
 }
 @keyframes hm-tick-1 {
   0% { opacity: 0; }
-  3%, 100% { opacity: 1; }
+  5%, 100% { opacity: 1; }
 }
 @keyframes hm-tick-2 {
-  0%, 25% { opacity: 0; }
-  28%, 100% { opacity: 1; }
+  0%, 22% { opacity: 0; }
+  25%, 100% { opacity: 1; }
 }
 @keyframes hm-tick-3 {
-  0%, 50% { opacity: 0; }
-  53%, 100% { opacity: 1; }
+  0%, 44% { opacity: 0; }
+  47%, 100% { opacity: 1; }
 }
 @keyframes hm-tick-4 {
-  0%, 75% { opacity: 0; }
-  78%, 100% { opacity: 1; }
+  0%, 72% { opacity: 0; }
+  75%, 100% { opacity: 1; }
 }
 
 /* Reduced motion: drop the loop and show the finished "Launch" frame. */
