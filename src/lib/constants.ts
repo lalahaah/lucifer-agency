@@ -84,6 +84,15 @@ export const HERO_CTA = {
   secondary: { label: "View works", href: "#work" },
 } as const;
 
+// Contact form (CTA section). Services come from EXPERTISE_CARDS + `otherService`.
+export const CONTACT_FORM = {
+  otherService: "기타 / 상담 후 결정",
+  budgets: ["미정", "500만원 미만", "500만 ~ 1,000만원", "1,000만 ~ 3,000만원", "3,000만원 이상"],
+  consentText: "문의 답변을 위해 이름·이메일·연락처를 수집하며, 답변 목적으로만 이용합니다.",
+  successTitle: "문의가 접수되었습니다.",
+  successBody: "내용을 확인한 뒤 빠르게 답변드리겠습니다.",
+} as const;
+
 // Header / anchor navigation
 export const NAV_LINKS = [
   { label: "ABOUT", href: "#about" },
