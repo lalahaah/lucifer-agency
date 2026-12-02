@@ -78,6 +78,12 @@ export const SITE = {
   golfzonMediaPdf: "/golfzonMedia_introduction_2022.pdf",
 } as const;
 
+// Hero call-to-action (primary pulses in sync with the Launch step of HeroMotion)
+export const HERO_CTA = {
+  primary: { label: "Start a project", href: "#contact" },
+  secondary: { label: "View works", href: "#work" },
+} as const;
+
 // Header / anchor navigation
 export const NAV_LINKS = [
   { label: "ABOUT", href: "#about" },

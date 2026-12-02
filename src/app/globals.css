@@ -233,10 +233,43 @@ body {
   75%, 100% { opacity: 1; }
 }
 
+/* Hero CTA — same 10s loop as the motion graphic so it fires at the Launch step
+   (76–90%): a hollow outline spreads from the button (like the centre ripples)
+   and the arrow nudges once. A hollow ::after ring is used because a box-shadow
+   spread renders as a filled blur, not a ripple. */
+.hero-cta {
+  position: relative;
+}
+.hero-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid #000;
+  opacity: 0;
+  pointer-events: none;
+  animation: hero-cta-ripple 10s infinite cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+.hero-cta-arrow {
+  display: inline-block;
+  animation: hero-cta-nudge 10s infinite cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+@keyframes hero-cta-ripple {
+  0%, 76% { inset: 0; opacity: 0; }
+  77% { inset: 0; opacity: 0.55; }
+  90%, 100% { inset: -22px; opacity: 0; }
+}
+@keyframes hero-cta-nudge {
+  0%, 76% { transform: translateX(0); }
+  82% { transform: translateX(7px); }
+  90%, 100% { transform: translateX(0); }
+}
+
 /* Reduced motion: drop the loop and show the finished "Launch" frame. */
 @media (prefers-reduced-motion: reduce) {
   .hm *,
-  .hm [class*="hm-"] {
+  .hm [class*="hm-"],
+  .hero-cta::after,
+  .hero-cta-arrow {
     animation: none !important;
   }
 }

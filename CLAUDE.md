@@ -32,6 +32,7 @@ public/
 | 상수 | 쓰이는 곳 |
 |---|---|
 | `SITE` | 회사명, 이메일, 전화, 주소, 인스타그램, PDF 경로 (Header·CTA·Footer) |
+| `HERO_CTA` | 히어로 버튼 2개: `Start a project`(→ `#contact`) · `View works`(→ `#work`) |
 | `NAV_LINKS` | Header 메뉴 (`#about`, `#services`, `#work`, `#contact` 앵커) |
 | `STATS` | Who We Are 수치 3개 |
 | `PROCESS_STEPS` | Who We Are 하단 "How We Work" (Define/Design/Build/Launch) |
@@ -51,6 +52,7 @@ public/
 - 선 그리기는 `pathLength={1}` + `stroke-dasharray: 1 2`(갭 > 경로 길이)로 처리합니다. `1 1`이나 `1`로 바꾸면 숨김 상태에서 점/조각이 남습니다.
 - 확산 링은 `vector-effect: non-scaling-stroke`가 없으면 확대되며 선이 굵어집니다. 링은 기본 이징보다 완만한 `.hm .hm-ring` 이징을 씁니다(기본이면 너무 빨리 패널 끝에 닿음).
 - 검증 팁: `document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms })`로 특정 시점을 고정해 Playwright로 캡처하세요.
+- **히어로 CTA(`.hero-cta`)**: 모션과 같은 10초 루프를 써서 Launch 구간(76–90%)에 버튼 둘레로 속 빈 테두리(`::after`)가 퍼지고 화살표가 한 번 밀립니다. CTA는 모션 안에 넣지 않고 **항상 보이는 실제 링크**로 둡니다(루프마다 사라지면 전환·키보드 접근성이 떨어짐). `box-shadow` 스프레드는 채워진 블러로 보여 쓰지 않습니다. 모션 길이(10s)나 Launch 퍼센트를 바꾸면 `hero-cta-*` 키프레임도 같이 맞추세요(검증: `getAnimations()`로 `.hero-cta`와 `.hm-all`의 `currentTime`이 같은지 확인).
 
 ## 실행 / 검증
 
