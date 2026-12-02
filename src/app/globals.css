@@ -1,19 +1,19 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
 
-@theme {
-  --color-brand: #d9083c;
-  --color-brand-light: #eb5e55;
-  --color-surface: #0f0f0f;
-  --color-surface-2: #1a1a1a;
-  --color-surface-3: #242424;
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", sans-serif;
+  --font-pretendard: "Pretendard", sans-serif;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html {
@@ -21,26 +21,68 @@ html {
 }
 
 body {
-  background-color: #0f0f0f;
-  color: #f5f5f5;
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-inter), var(--font-pretendard), system-ui, sans-serif;
+  background-color: #FFFAF0;  /* ivory */
+  color: #000000;
+  line-height: 1.5;
 }
 
-::selection {
-  background: #d9083c;
-  color: #fff;
+/* Keyframe animation for client logos scroll */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
-::-webkit-scrollbar {
-  width: 4px;
+.animate-scroll-left {
+  animation: scroll-left 25s linear infinite;
 }
 
-::-webkit-scrollbar-track {
-  background: #0f0f0f;
+.animate-scroll-left:hover {
+  animation-play-state: paused;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #d9083c;
-  border-radius: 2px;
+/* Utility for section dividers */
+.divider-top {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 2.5rem;
+}
+
+/* Utility for visually hidden but accessible text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus states for keyboard navigation */
+a:focus,
+button:focus {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+/* Smooth transitions for all elements */
+* {
+  transition-property: background-color, border-color, color, opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.2s;
+}
+
+/* Disable transitions for prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
