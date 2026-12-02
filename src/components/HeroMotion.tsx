@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 /**
  * Hero motion graphic: "빈 캔버스 → 론칭" (blank canvas → launch).
  *
@@ -5,13 +7,58 @@
  * as a single 10s loop. Pure SVG + CSS keyframes (see `.hm-*` in globals.css) —
  * no JS, no extra dependencies.
  *
- * Composition: a 3×3 modular grid inside the frame. Eight small shapes fill the
- * outer cells; the centre cell is the origin of the Launch ripple.
- * Fills use black at low opacity so they tint whatever ivory background sits behind.
+ * Composition: a 3×3 modular grid inside the frame. The 8 outer cells hold the
+ * four services from EXPERTISE_CARDS — each gets a main icon (corner, the same
+ * paths as Expertise.tsx) and a supporting glyph (adjacent edge cell) taken from
+ * its description. The centre cell is the origin of the Launch ripple.
+ *
+ *   TL advertising   T screen      TR interactive
+ *   L  play          · origin ·    R  cursor
+ *   BL content       B pin         BR experience
+ *
+ * Pop order (hm-p0…p7): corners first (p0 TL, p1 TR, p2 BR, p3 BL),
+ * then the glyphs (p4 T, p5 R, p6 B, p7 L).
  *
  * The base (un-animated) styles describe the finished composition, so with
  * `prefers-reduced-motion` the user simply sees the final "Launch" frame.
  */
+
+type SlotProps = {
+  /** Cell centre in the 400×400 viewBox */
+  cx: number;
+  cy: number;
+  /** Scale applied to the 24×24 icon box */
+  k: number;
+  /** Icon-local centre to align to the cell centre */
+  c?: [number, number];
+  /** Stroke width in icon-local units (× k = rendered width) */
+  sw: number;
+  /** Animation class, e.g. "hm-p0" */
+  anim: string;
+  children: ReactNode;
+};
+
+/**
+ * The outer <g> positions/scales (SVG transform attribute); the inner <g> carries the
+ * pop animation, because a CSS `transform` would otherwise override the attribute.
+ */
+function Slot({ cx, cy, k, c = [12, 12], sw, anim, children }: SlotProps) {
+  return (
+    <g transform={`translate(${cx} ${cy}) scale(${k}) translate(${-c[0]} ${-c[1]})`}>
+      <g
+        className={`hm-pop ${anim}`}
+        fill="none"
+        stroke="#000"
+        strokeWidth={sw}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {children}
+      </g>
+    </g>
+  );
+}
+
 export default function HeroMotion() {
   return (
     <svg
@@ -19,7 +66,7 @@ export default function HeroMotion() {
       viewBox="0 0 400 400"
       preserveAspectRatio="xMidYMid meet"
       role="img"
-      aria-label="빈 캔버스에서 시작해 Define, Design, Build, Launch 순으로 브랜드 스토리가 완성되는 모션 그래픽"
+      aria-label="빈 캔버스에서 시작해 Define, Design, Build, Launch 순으로 광고, 디지털, 브랜드 경험, 콘텐츠 서비스가 채워지며 론칭되는 모션 그래픽"
     >
       <g className="hm-all">
         {/* 02 Design — 3×3 grid guides */}
@@ -43,43 +90,50 @@ export default function HeroMotion() {
           strokeWidth="2.5"
         />
 
-        {/* 03 Build — one small shape per cell (cell centres: 100 / 200 / 300) */}
-        <g stroke="#000" strokeWidth="1.75" strokeLinejoin="round">
-          {/* top-left: solid circle */}
-          <circle className="hm-pop hm-p0" cx="100" cy="100" r="26" fill="#000" />
-          {/* top-right: outlined diamond */}
-          <g transform="rotate(45 300 100)">
-            <rect className="hm-pop hm-p1" x="283" y="83" width="34" height="34" fill="none" />
-          </g>
-          {/* bottom-right: solid square */}
-          <rect className="hm-pop hm-p2" x="283" y="283" width="34" height="34" fill="#000" />
-          {/* bottom-left: ring with core */}
-          <g className="hm-pop hm-p3">
-            <circle cx="100" cy="300" r="26" fill="none" />
-            <circle cx="100" cy="300" r="7" fill="#000" stroke="none" />
-          </g>
-          {/* top: half disc */}
-          <path className="hm-pop hm-p4" d="M174 113A26 26 0 0 1 226 113Z" fill="#000" />
-          {/* right: three text-like bars */}
-          <g className="hm-pop hm-p5" stroke="none" fill="#000">
-            <rect x="274" y="186" width="52" height="5" rx="2.5" />
-            <rect x="274" y="198" width="34" height="5" rx="2.5" />
-            <rect x="274" y="210" width="44" height="5" rx="2.5" />
-          </g>
-          {/* bottom: tinted pill */}
-          <rect
-            className="hm-pop hm-p6"
-            x="172"
-            y="288"
-            width="56"
-            height="24"
-            rx="12"
-            fill="#000"
-            fillOpacity="0.07"
-          />
-          {/* left: outlined triangle */}
-          <path className="hm-pop hm-p7" d="M74 222L126 222L100 177Z" fill="none" />
-        </g>
+        {/* 03 Build — main service icons in the corners (paths from Expertise.tsx) */}
+        {/* TL · Advertising / Media: broadcast waves */}
+        <Slot cx={100} cy={100} k={2.2} sw={0.75} anim="hm-p0">
+          <circle cx="12" cy="12" r="2.2" fill="#000" />
+          <path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4" />
+          <path d="M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2" />
+        </Slot>
+        {/* TR · Interactive Communication: target + crosshair */}
+        <Slot cx={300} cy={100} k={2.2} sw={0.75} anim="hm-p1">
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1.7" fill="#000" />
+          <path d="M12 2v5M12 17v5M2 12h5M17 12h5" />
+        </Slot>
+        {/* BR · Brand Experience: concentric touchpoints */}
+        <Slot cx={300} cy={300} k={2.2} sw={0.75} anim="hm-p2">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="6" />
+          <circle cx="12" cy="12" r="3" fill="#000" />
+        </Slot>
+        {/* BL · Creative Content: sparkle */}
+        <Slot cx={100} cy={300} k={2.2} sw={0.75} anim="hm-p3">
+          <path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z" fill="#000" />
+        </Slot>
+
+        {/* 03 Build — supporting glyphs on the edges (from each service description) */}
+        {/* T · screen (골프존 스크린 · OOH) */}
+        <Slot cx={200} cy={100} k={1.7} c={[12, 13]} sw={1} anim="hm-p4">
+          <rect x="3" y="5" width="18" height="12" rx="1.5" fill="#000" fillOpacity="0.07" />
+          <path d="M9 21h6M12 17v4" />
+        </Slot>
+        {/* R · cursor (인터랙티브) */}
+        <Slot cx={300} cy={200} k={1.7} sw={1} anim="hm-p5">
+          <path d="M6 3l12 9-5.2 1.2L16 20l-2.6 1.2-3.2-6.6L6 18z" fill="#000" />
+        </Slot>
+        {/* B · pin (팝업스토어 · 공간마케팅) */}
+        <Slot cx={200} cy={300} k={1.7} sw={1} anim="hm-p6">
+          <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" fill="#000" fillOpacity="0.07" />
+          <circle cx="12" cy="10" r="2.4" fill="#000" />
+        </Slot>
+        {/* L · play (영상 · 콘텐츠) */}
+        <Slot cx={100} cy={200} k={1.7} sw={1} anim="hm-p7">
+          <rect x="3" y="5" width="18" height="14" rx="3" fill="#000" fillOpacity="0.07" />
+          <path d="M10 9.5v5l4.5-2.5z" fill="#000" />
+        </Slot>
 
         {/* 04 Launch — the centre point ignites, ripples travel past the frame */}
         <g fill="none" stroke="#000" strokeWidth="1.5">
