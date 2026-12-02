@@ -1,62 +1,36 @@
-# Lucifer Agency - Digital Marketing Landing Page
-
-A modern, responsive landing page for a digital advertising agency built with Next.js 14, React, TypeScript, and Tailwind CSS.
-
-## Features
-
-- 8 fully responsive sections (Hero, Clients, Expertise, Recent Work, CTA, Footer)
-- FYLLA-inspired minimal design system (black, gray, white)
-- Inter (EN) + Pretendard (KO) typography
-- Smooth animations and transitions
-- Accessibility-first approach (WCAG AA)
-- Production-ready Next.js 14 build
-
-## Tech Stack
-
-- **Framework:** Next.js 14
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS 3.4
-- **Fonts:** Inter + Pretendard
-- **Animation:** CSS keyframes
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
 
+First, run the development server:
+
 ```bash
-npm install
 npm run dev
-# Open http://localhost:3000
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-## Commands
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
-- `npm run type-check` - Check TypeScript
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## Project Structure
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-```
-src/
-├── app/
-│   ├── layout.tsx
-│   ├── page.tsx
-│   └── globals.css
-├── components/
-│   ├── Header.tsx
-│   ├── Hero.tsx
-│   ├── Clients.tsx
-│   ├── WhoWeAre.tsx
-│   ├── Expertise.tsx
-│   ├── RecentWork.tsx
-│   ├── CTA.tsx
-│   └── Footer.tsx
-└── lib/
-    └── constants.ts
-```
+## Learn More
 
-## License
+To learn more about Next.js, take a look at the following resources:
 
-MIT
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
