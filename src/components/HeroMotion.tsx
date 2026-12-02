@@ -13,8 +13,11 @@ import type { ReactNode } from "react";
  * its description. The centre cell is the origin of the Launch ripple.
  *
  *   TL advertising   T screen      TR interactive
- *   L  play          · origin ·    R  cursor
+ *   L  camera        · origin ·    R  cursor
  *   BL content       B pin         BR experience
+ *
+ * Hierarchy: main icons are black, "line + one small solid dot" each; supporting
+ * glyphs are thinner and gray (`ink="#666"`) so they sit behind the main four.
  *
  * Pop order (hm-p0…p7): corners first (p0 TL, p1 TR, p2 BR, p3 BL),
  * then the glyphs (p4 T, p5 R, p6 B, p7 L).
@@ -35,6 +38,8 @@ type SlotProps = {
   sw: number;
   /** Animation class, e.g. "hm-p0" */
   anim: string;
+  /** Ink colour; children use `currentColor` for stroke and solid fills */
+  ink?: string;
   children: ReactNode;
 };
 
@@ -42,13 +47,14 @@ type SlotProps = {
  * The outer <g> positions/scales (SVG transform attribute); the inner <g> carries the
  * pop animation, because a CSS `transform` would otherwise override the attribute.
  */
-function Slot({ cx, cy, k, c = [12, 12], sw, anim, children }: SlotProps) {
+function Slot({ cx, cy, k, c = [12, 12], sw, anim, ink = "#000", children }: SlotProps) {
   return (
     <g transform={`translate(${cx} ${cy}) scale(${k}) translate(${-c[0]} ${-c[1]})`}>
       <g
         className={`hm-pop ${anim}`}
+        color={ink}
         fill="none"
-        stroke="#000"
+        stroke="currentColor"
         strokeWidth={sw}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -93,46 +99,48 @@ export default function HeroMotion() {
         {/* 03 Build — main service icons in the corners (paths from Expertise.tsx) */}
         {/* TL · Advertising / Media: broadcast waves */}
         <Slot cx={100} cy={100} k={2.2} sw={0.75} anim="hm-p0">
-          <circle cx="12" cy="12" r="2.2" fill="#000" />
+          <circle cx="12" cy="12" r="1.8" fill="currentColor" />
           <path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4" />
           <path d="M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2" />
         </Slot>
         {/* TR · Interactive Communication: target + crosshair */}
         <Slot cx={300} cy={100} k={2.2} sw={0.75} anim="hm-p1">
           <circle cx="12" cy="12" r="5" />
-          <circle cx="12" cy="12" r="1.7" fill="#000" />
+          <circle cx="12" cy="12" r="1.8" fill="currentColor" />
           <path d="M12 2v5M12 17v5M2 12h5M17 12h5" />
         </Slot>
         {/* BR · Brand Experience: concentric touchpoints */}
         <Slot cx={300} cy={300} k={2.2} sw={0.75} anim="hm-p2">
           <circle cx="12" cy="12" r="9" />
           <circle cx="12" cy="12" r="6" />
-          <circle cx="12" cy="12" r="3" fill="#000" />
+          <circle cx="12" cy="12" r="3" />
+          <circle cx="12" cy="12" r="1.2" fill="currentColor" />
         </Slot>
-        {/* BL · Creative Content: sparkle */}
+        {/* BL · Creative Content: sparkle (outline + core, same weight as the other three) */}
         <Slot cx={100} cy={300} k={2.2} sw={0.75} anim="hm-p3">
-          <path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z" fill="#000" />
+          <path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z" />
+          <circle cx="12" cy="12" r="1.8" fill="currentColor" />
         </Slot>
 
         {/* 03 Build — supporting glyphs on the edges (from each service description) */}
         {/* T · screen (골프존 스크린 · OOH) */}
-        <Slot cx={200} cy={100} k={1.7} c={[12, 13]} sw={1} anim="hm-p4">
-          <rect x="3" y="5" width="18" height="12" rx="1.5" fill="#000" fillOpacity="0.07" />
+        <Slot cx={200} cy={100} k={1.6} c={[12, 13]} sw={0.8} ink="#666" anim="hm-p4">
+          <rect x="3" y="5" width="18" height="12" rx="1.5" fill="currentColor" fillOpacity="0.08" />
           <path d="M9 21h6M12 17v4" />
         </Slot>
         {/* R · cursor (인터랙티브) */}
-        <Slot cx={300} cy={200} k={1.7} sw={1} anim="hm-p5">
-          <path d="M6 3l12 9-5.2 1.2L16 20l-2.6 1.2-3.2-6.6L6 18z" fill="#000" />
+        <Slot cx={300} cy={200} k={1.6} sw={0.8} ink="#666" anim="hm-p5">
+          <path d="M6 3l12 9-5.2 1.2L16 20l-2.6 1.2-3.2-6.6L6 18z" fill="currentColor" />
         </Slot>
         {/* B · pin (팝업스토어 · 공간마케팅) */}
-        <Slot cx={200} cy={300} k={1.7} sw={1} anim="hm-p6">
-          <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" fill="#000" fillOpacity="0.07" />
-          <circle cx="12" cy="10" r="2.4" fill="#000" />
+        <Slot cx={200} cy={300} k={1.6} sw={0.8} ink="#666" anim="hm-p6">
+          <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" fill="currentColor" fillOpacity="0.08" />
+          <circle cx="12" cy="10" r="2" fill="currentColor" />
         </Slot>
-        {/* L · play (영상 · 콘텐츠) */}
-        <Slot cx={100} cy={200} k={1.7} sw={1} anim="hm-p7">
-          <rect x="3" y="5" width="18" height="14" rx="3" fill="#000" fillOpacity="0.07" />
-          <path d="M10 9.5v5l4.5-2.5z" fill="#000" />
+        {/* L · video camera (영상 · 콘텐츠) */}
+        <Slot cx={100} cy={200} k={1.6} c={[12, 12.5]} sw={0.8} ink="#666" anim="hm-p7">
+          <rect x="2" y="7" width="14" height="11" rx="2.5" fill="currentColor" fillOpacity="0.08" />
+          <path d="M16 11.2l6-3.7v9l-6-3.7z" />
         </Slot>
 
         {/* 04 Launch — the centre point ignites, ripples travel past the frame */}
